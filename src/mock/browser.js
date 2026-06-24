@@ -10,7 +10,7 @@ if (import.meta.env.DEV && isBrowser()) {
 
   const realFetch = window.fetch.bind(window);
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
+    const url = typeof input === "string" ? input : (input?.url ?? "");
     const match = /^https?:\/\/(?:notepad|nui-fallback)\/(.+)$/.exec(url);
     if (!match) return realFetch(input, init);
 
@@ -18,7 +18,9 @@ if (import.meta.env.DEV && isBrowser()) {
     let body = {};
     try {
       if (init?.body) body = JSON.parse(init.body);
-    } catch { /* corpo não-JSON */ }
+    } catch {
+      /* corpo não-JSON */
+    }
 
     console.log(`[mock] NUI ${method}`, body);
     return new Response(JSON.stringify({}), {
