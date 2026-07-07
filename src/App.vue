@@ -32,7 +32,7 @@ useKeyboard(
       v-show="visible"
       class="fixed right-[100px] bottom-[75px] w-[627px] h-[896px]"
       :style="{
-        background: `url('./images/background.png') no-repeat center 0`,
+        background: `url('./images/background.webp') no-repeat center 0`,
       }"
     >
       <textarea
