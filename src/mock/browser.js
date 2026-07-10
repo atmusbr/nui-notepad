@@ -1,8 +1,8 @@
 import isBrowser from "@utils/isBrowser";
 
 if (import.meta.env.DEV && isBrowser()) {
-  const BACKGROUND_URL = "https://atmusbr.github.io/background.jpg";
-  const FAVICON_URL = "https://atmusbr.github.io/favicon.png";
+  const BACKGROUND_URL = "https://cdn.atmus.dev.br/background.jpg";
+  const FAVICON_URL = "https://cdn.atmus.dev.br/favicon.png";
 
   if (typeof window.GetParentResourceName !== "function") {
     window.GetParentResourceName = () => "notepad";
